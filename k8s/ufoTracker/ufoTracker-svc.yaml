@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ufotracker-service
+  namespace: ufology
+  labels:
+    app: ufotracker
+spec:
+  selector:
+    app: ufotracker
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

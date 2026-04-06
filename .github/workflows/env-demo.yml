@@ -1,0 +1,10 @@
+name: ENV-Demo Workflow
+on: [push]
+env:
+  DEPLOY_ENV: staging
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Environment
+        run: echo "Deploying to $DEPLOY_ENV environment"

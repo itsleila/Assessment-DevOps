@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ufotracker-deployment
+  namespace: ufology
+  labels:
+    app: ufotracker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ufotracker
+  template:
+    metadata:
+      labels:
+        app: ufotracker
+    spec:
+      containers:
+        - name: ufotracker
+          image: leeillaa/ufotracker:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: app-configmap
+            - secretRef:
+                name: db-secret
